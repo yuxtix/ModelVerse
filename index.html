@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>ModelVerse - Roblox Studio Models</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4c025",
+            "background-light": "#f8f8f5",
+            "background-dark": "#0D1117",
+            "surface-dark": "#161b22",
+            "border-dark": "#30363d",
+            "text-light": "#E6EDF3",
+            "text-dim": "#8b949e",
+          },
+          fontFamily: {
+            "display": ["Space Grotesk", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+    /* Estilo para el contenedor de scroll sin barra */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light">
+  <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+    <div class="layout-container flex h-full grow flex-col">
+      <div class="flex flex-1 justify-center py-5 md:px-10 lg:px-20 xl:px-40">
+        <div class="layout-content-container flex flex-col max-w-[1100px] flex-1">
+          <!-- TopNavBar -->
+          <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-dark px-4 md:px-10 py-4">
+            <div class="flex items-center gap-4">
+              <div class="size-6 text-primary">
+                <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+                </svg>
+              </div>
+              <h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em]">ModelVerse</h2>
+            </div>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex flex-1 justify-end items-center gap-8">
+              <nav class="flex items-center gap-9">
+                <a class="text-text-light text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Home</a>
+                <a class="text-text-light text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Categories</a>
+                <a class="text-text-light text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Featured</a>
+                <a class="text-text-light text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Upload</a>
+              </nav>
+              <div class="flex gap-2">
+                <button id="signup-button" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal tracking-[0.015em] hover:opacity-90 transition-opacity">
+                  <span class="truncate">Sign Up</span>
+                </button>
+                <button id="login-button" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-surface-dark border border-border-dark text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-border-dark transition-colors">
+                  <span class="truncate">Log In</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+              <button id="mobile-menu-button" class="text-white">
+                <span class="material-symbols-outlined">menu</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Mobile Menu -->
+          <div id="mobile-menu" class="hidden md:hidden bg-surface-dark border-b border-border-dark">
+            <nav class="flex flex-col gap-4 p-4">
+              <a class="text-text-light text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Home</a>
+              <a class="text-text-light text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Categories</a>
+              <a class="text-text-light text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Featured</a>
+              <a class="text-text-light text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Upload</a>
+              <div class="flex flex-col gap-2 pt-2 border-t border-border-dark">
+                <button id="mobile-signup-button" class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal tracking-[0.015em] hover:opacity-90 transition-opacity">
+                  <span class="truncate">Sign Up</span>
+                </button>
+                <button id="mobile-login-button" class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-surface-dark border border-border-dark text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-border-dark transition-colors">
+                  <span class="truncate">Log In</span>
+                </button>
+              </div>
+            </nav>
+          </div>
+
+          <!-- HeroSection -->
+          <main class="flex flex-col gap-8 md:gap-12 py-8 md:py-12">
+            <div class="@container px-4">
+              <div class="@[480px]:p-4">
+                <div class="flex min-h-[400px] md:min-h-[480px] flex-col gap-6 bg-cover bg-center bg-no-repeat @[480px]:gap-8 @[480px]:rounded-xl items-center justify-center p-4" data-alt="Abstract dark background with faint geometric patterns" style='background-image: linear-gradient(rgba(13, 17, 23, 0.8) 0%, rgba(13, 17, 23, 1) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAV9xQRz88tmoK5zEQYNGRjKjthuJ7C_T00hI-c1ViM5q8L4hZFUJCuFtfS8fwJpHI_Zcbc5IyIedRXUjWi-6vTIu496B8xBKSDfKXdKOaTj3KZfkNWk7u4h0AMiUIxYmMqY3zb_t3-d8kAIaHDuLBgDuld3xVlcTDg01PTtjTCCS2zZTtEht3QwBaiQ59odLaFX4MAhI8nFK-LFaTiBgwMVZdRs_E_CUoVpUbyjWt5ueXo-fV0qVEvMXXUapXydjfiUHNjRhAUM4YO");'>
+                  <div class="flex flex-col gap-2 text-center max-w-2xl">
+                    <h1 class="text-white text-4xl font-black leading-tight tracking-[-0.033em] @[480px]:text-5xl @[480px]:font-black @[480px]:leading-tight @[480px]:tracking-[-0.033em]">Discover &amp; Download Roblox Studio Models</h1>
+                    <h2 class="text-text-dim text-sm font-normal leading-normal @[480px]:text-base @[480px]:font-normal @[480px]:leading-normal">Access thousands of high-quality, community-made model kits to bring your creations to life.</h2>
+                  </div>
+                  <label class="flex flex-col min-w-40 h-14 w-full max-w-[580px] @[480px]:h-16">
+                    <div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+                      <div class="text-text-dim flex border border-border-dark bg-surface-dark items-center justify-center pl-[15px] rounded-l-lg border-r-0">
+                        <span class="material-symbols-outlined" style="font-size: 24px;">search</span>
+                      </div>
+                      <input id="search-input" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-dark bg-surface-dark focus:border-primary h-full placeholder:text-text-dim px-[15px] rounded-r-none border-r-0 pr-2 rounded-l-none border-l-0 pl-2 text-sm font-normal leading-normal @[480px]:text-base @[480px]:font-normal @[480px]:leading-normal" placeholder="Search for vehicles, buildings, props..." value="" />
+                      <div class="flex items-center justify-center rounded-r-lg border-l-0 border border-border-dark bg-surface-dark pr-[7px]">
+                        <button id="search-button" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 @[480px]:h-12 @[480px]:px-5 bg-primary text-background-dark text-sm font-bold leading-normal tracking-[0.015em] @[480px]:text-base @[480px]:font-bold @[480px]:leading-normal @[480px]:tracking-[0.015em] hover:opacity-90 transition-opacity">
+                          <span class="truncate">Search</span>
+                        </button>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <!-- Chips -->
+            <div id="category-chips-container" class="flex gap-3 px-4 flex-wrap">
+              <div class="chip flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-primary pl-4 pr-4 transition-transform hover:scale-105" data-category="All">
+                <p class="text-background-dark text-sm font-bold leading-normal">All</p>
+              </div>
+              <div class="chip flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-surface-dark border border-border-dark pl-4 pr-4 transition-transform hover:scale-105 hover:border-primary" data-category="Vehicles">
+                <p class="text-text-light text-sm font-medium leading-normal">Vehicles</p>
+              </div>
+              <div class="chip flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-surface-dark border border-border-dark pl-4 pr-4 transition-transform hover:scale-105 hover:border-primary" data-category="Buildings">
+                <p class="text-text-light text-sm font-medium leading-normal">Buildings</p>
+              </div>
+              <div class="chip flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-surface-dark border border-border-dark pl-4 pr-4 transition-transform hover:scale-105 hover:border-primary" data-category="Props">
+                <p class="text-text-light text-sm font-medium leading-normal">Props</p>
+              </div>
+              <div class="chip flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-surface-dark border border-border-dark pl-4 pr-4 transition-transform hover:scale-105 hover:border-primary" data-category="Scripts">
+                <p class="text-text-light text-sm font-medium leading-normal">Scripts</p>
+              </div>
+              <div class="chip flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-surface-dark border border-border-dark pl-4 pr-4 transition-transform hover:scale-105 hover:border-primary" data-category="Avatars">
+                <p class="text-text-light text-sm font-medium leading-normal">Avatars</p>
+              </div>
+            </div>
+            <!-- Featured Kits Section -->
+            <div>
+              <h2 class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Featured Kits</h2>
+              <div class="flex overflow-x-auto no-scrollbar">
+                <div id="featured-kits-container" class="flex items-stretch p-4 gap-4">
+                  <!-- Los kits destacados se insertarán aquí por JavaScript -->
+                </div>
+              </div>
+              <div id="no-featured-message" class="hidden px-4 text-text-dim">No featured models found for this criteria.</div>
+            </div>
+            <!-- Popular Downloads Section -->
+            <div>
+              <h2 class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Popular Downloads</h2>
+              <div id="popular-downloads-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4">
+                <!-- Las descargas populares se insertarán aquí por JavaScript -->
+              </div>
+              <div id="no-popular-message" class="hidden px-4 text-text-dim">No popular models found for this criteria.</div>
+            </div>
+          </main>
+          <!-- Footer -->
+          <footer class="mt-12 border-t border-border-dark px-4 md:px-10 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+              <div class="flex items-center gap-4">
+                <div class="size-5 text-primary">
+                  <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+                  </svg>
+                </div>
+                <span class="text-text-dim text-sm">© 2024 ModelVerse. All Rights Reserved.</span>
+              </div>
+              <div class="flex items-center gap-6">
+                <a class="text-text-dim text-sm hover:text-primary transition-colors" href="#">About Us</a>
+                <a class="text-text-dim text-sm hover:text-primary transition-colors" href="#">Terms of Service</a>
+                <a class="text-text-dim text-sm hover:text-primary transition-colors" href="#">Contact</a>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign Up Modal -->
+  <div id="signup-modal" class_name="modal hidden fixed inset-0 bg-background-dark bg-opacity-80 flex items-center justify-center z-50">
+    <div class="bg-surface-dark border border-border-dark rounded-xl p-8 max-w-md w-full m-4">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-white text-2xl font-bold">Sign Up</h2>
+        <button class="modal-close-button text-text-dim hover:text-white">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <form class="flex flex-col gap-4">
+        <input class="form-input bg-surface-dark border border-border-dark rounded-lg text-text-light h-10 px-3" type="text" placeholder="Username" />
+        <input class="form-input bg-surface-dark border border-border-dark rounded-lg text-text-light h-10 px-3" type="email" placeholder="Email" />
+        <input class="form-input bg-surface-dark border border-border-dark rounded-lg text-text-light h-10 px-3" type="password" placeholder="Password" />
+        <button type="submit" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal tracking-[0.015em] hover:opacity-90 transition-opacity">
+          <span class="truncate">Create Account</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Log In Modal -->
+  <div id="login-modal" class="modal hidden fixed inset-0 bg-background-dark bg-opacity-80 flex items-center justify-center z-50">
+    <div class="bg-surface-dark border border-border-dark rounded-xl p-8 max-w-md w-full m-4">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-white text-2xl font-bold">Log In</h2>
+        <button class="modal-close-button text-text-dim hover:text-white">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <form class="flex flex-col gap-4">
+        <input class="form-input bg-surface-dark border border-border-dark rounded-lg text-text-light h-10 px-3" type="email" placeholder="Email" />
+        <input class="form-input bg-surface-dark border border-border-dark rounded-lg text-text-light h-10 px-3" type="password" placeholder="Password" />
+        <button type="submit" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal tracking-[0.015em] hover:opacity-90 transition-opacity">
+          <span class="truncate">Log In</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    // --- NUESTRA "BASE DE DATOS" DE MODELOS ---
+    // Edita esta lista para agregar/quitar modelos.
+    // !! IMPORTANTE: !!
+    // !! REEMPLAZA "TU_LINK_DE_MEDIAFIRE_AQUI" CON TUS ENLACES DE DESCARGA REALES !!
+    const allModels = [
+      {
+        id: 1,
+        title: "Cyberpunk Speeder",
+        author: "CreatorX",
+        category: "Vehicles",
+        featured: true,
+        popular: false,
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuB86zFFqtiOQg0tKSkmLtPZccl_pjOtufvGo_x0t0xCVnLtSxjYHuSc-4nK4yO5a4i7htr2taG_o_IEWKx20meJgP8BDUnqfHkGNlkC-XhUMQOwyLxw-APAn2dj1AbUtZLh5rEaOXc2HzJqKE5KYYBlArSV7mGYpidDodt9oo_WN-iHakpf93onruLwngEUXDBaU6ZyfyL79L26RQo8VVHt1jgX9NgSkC169vxJAqqiejzC9tw-CT6scU20PAFK6O9HcNGTKVhGTDwA",
+        alt: "A futuristic cyberpunk-style flying vehicle",
+        downloadLink: "https://www.mediafire.com/file/example/TU_LINK_DE_MEDIAFIRE_AQUI_1.zip"
+      },
+      {
+        id: 2,
+        title: "Stonehold Castle",
+        author: "BuildMaster",
+        category: "Buildings",
+        featured: true,
+        popular: false,
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuAafxPqn1cUgHhmNjhL8Tcx7OFxqXn-fxLeDBDEpjtIBmp-ssXHPCzPxGtG-srXBw19O3HlDzEtoiVwmpaNo8-S8Ad3-sqXbHII6XIGy5DhQsWkRMa-T2pHyk0GpDjuMueg_hEs0dYn89xBC4gm4ksX-83iLpsyKsUVRWPfmfH0Z14S6MY32ZI10PE7VUWqAl2biEf2_wwbPUYvli75gZdHxQ3E0noFePNis3Cbsaxxdh_4HEau7GyydD63TnjHMT8NLAgrpRlL2zUt",
+        alt: "A large medieval stone castle on a hill",
+        downloadLink: "https://www.mediafire.com/file/example/TU_LINK_DE_MEDIAFIRE_AQUI_2.zip"
+      },
+      {
+        id: 3,
+        title: "Enchanted Forest Pack",
+        author: "NatureArt",
+        category: "Props",
+        featured: true,
+        popular: false,
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuDAR8_nL1XKMhXMVBci7qxdxHLSeKcD6BcwGZULRT0Ej47NfO2JNMkcqmhOzpxqK4UWPpH2fFoejc0bVN50lL8Z7-ec7WRAQ_zvRPxJaftCDeh2a4o0E33O2A6dtOBkOZHQA3zrum9qdPzcZaSyDfeOraHPihoBvTz0C_ypWtq644IgiboNdOZHPe4nZ7l6ZiZ_RTawBEeEJzo5pYG56jyeg6f0vRE4LZznMv2Nekq6-1A88Cm0FB9_eB6gp_GC47-xqvuUMt227ThL",
+        alt: "A magical, glowing forest scene",
+        downloadLink: "https://www.mediafire.com/file/example/TU_LINK_DE_MEDIAFIRE_AQUI_3.zip"
+      },
+      {
+        id: 4,
+        title: "Metropolis Tower",
+        author: "UrbanWorks",
+        category: "Buildings",
+        featured: true,
+        popular: false,
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuCh2nvvZyAIp-emfjtwJeCzQHRUrEADPgKVDLeeCdOJ23DZwr3kh89qGVdu8fQOU_N0nxPQWKjLOHb3xKgra8EokP9yHPTeAM2r2vP2pQi79p4xcLvh5mNP4BP7jeOjXyE8cPZFi89kQVOhp-J8a0njNH7_GMoy91z3izRV-FYiFSz2gqA7Dk5Opsxc3419HzB4AzMeP_-7mg1bJMt-I0qlHM3Yi9AbORIyeBUqAOGJ_PKfFFX4sGyIlUSEd_jFGUDpoweSSAXBhnM5",
+        alt: "A tall, modern skyscraper in a city",
+        downloadLink: "https://www.mediafire.com/file/example/TU_LINK_DE_MEDIAFIRE_AQUI_4.zip"
+      },
+      {
+        id: 5,
+        title: "Starship Corridor",
+        author: "SciFi-Designs",
+        category: "Props",
+        featured: false,
+        popular: true,
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuBLJzP2WuRSy1jwaEE7wESgjXFdqyF46f0KEyHS6-7JJj9a4zkwLpPvJGsmz21ohB9qDKWy4Pd2jK7Lln0_bX5Brcqoera_ieY1vW_zwDJKQOHgonp_AkCGjba2HgwMKL_uZM50-h2crRfez_0eUy0Ibd_2bzAdCOLyKniTIVR8DH3RFaZeh3-DLN7_fEbfGfUwWt4kOpE-xSDJa681sCI4E9_EDn_1At4nKhKNrBQTXpGfTr44WcA1GKStBomye4XKJOWue0zb8LAX",
+        alt: "A detailed model of a sci-fi spaceship interior",
+        downloadLink: "https://www.mediafire.com/file/example/TU_LINK_DE_MEDIAFIRE_AQUI_5.zip"
+      },
+      {
+        id: 6,
+        title: "Low Poly Nature Pack",
+        author: "PolyArt",
+        category: "Props",
+        featured: false,
+        popular: true,
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuD6970NzLf0eRRuQ_OT_X33RShF_scRqz5Y8p7VaVtHgKxirxL0kmgesWZR2IFn3zeoiORGzMcbw7n7WV3hBj_9h1VTun2R3J35bz8EP7RIWfhhjMkoLTMwV-djznn0v_6mIKAlxm6H8o1UqAVr0JzLmVeL9cwg8p7qVgXf-kZRN4jkS6ftfTPiGEpzMtdf23PDjz-8dEIjb1IieD1tGukraa_323oiAVSxcOKcSqyHiOO-6WGd86gOdfVfGi1HdYko8wgNoS347P5d",
+        alt: "A collection of low-poly trees and rocks",
+        downloadLink: "https://www.mediafire.com/file/example/TU_LINK_DE_MEDIAFIRE_AQUI_6.zip"
+      },
+      {
+        id: 7,
+        title: "Vintage Muscle Car",
+        author: "CarModels",
+        category: "Vehicles",
+        featured: false,
+        popular: true,
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuBBKIFWMl5QzoAvxwCwp2AiRsyJqwLfsByCj2A3c4hz4C_5Evzw_uBeyDea7JgPo8JOVAg2A9t9cSdDPf9SsE3Ld2j43_9CsSOgbLJPYM1QW8rC_nKg3aDpBUDn1MMJWNGsPxH0luCwgGcmfDBbFq8XIV8CP2eu3ilagSUJ4wNbCAz-I9_LPlJ674ml_scrCawqfrC3lk-EBkARfC5029cHr6QLAPVUXu2Ob5yNcJ6ujRS0yImIpyZLlBDHByt0TS_ubgQGK-qYN76D",
+        alt: "A classic American muscle car",
+        downloadLink: "https://www.mediafire.com/file/example/TU_LINK_DE_MEDIAFIRE_AQUI_7.zip"
+      },
+      {
+        id: 8,
+        title: "Modern Villa",
+        author: "ArchViz",
+        category: "Buildings",
+        featured: false,
+        popular: true,
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuCAqZAOESaaSUlirQbRFnQAg0UXFQMcuAnO0HDndTtbnZ8WHkWbOvVnCUz4xnPht-7P7SM1K2ljGFRRjL7Ar0lTQrJqGgPpztNRngaXPLUcTiJF87UnW8Cssa4UeKmz23nAFyuKlS3z4IHGFnHCFG3kouHi0_wkvMxzdSAuBkdhkVj96Kc9ChmKGv6VzK3vPsEnCfUTarYCQmEGh6ozfwcoS45paxGa_0VdzmuGR3Gk_UKfn5ujYGdEQcQzhMcVqD3wqeOJfCqueJCT",
+        alt: "A modern, minimalist house",
+        downloadLink: "https://www.mediafire.com/file/example/TU_LINK_DE_MEDIAFIRE_AQUI_8.zip"
+      },
+      // ... Agrega más modelos aquí
+    ];
+
+    // --- VARIABLES DE ESTADO ---
+    let activeCategory = "All";
+    let searchTerm = "";
+
+    // --- SELECTORES DE ELEMENTOS ---
+    const featuredContainer = document.getElementById("featured-kits-container");
+    const popularContainer = document.getElementById("popular-downloads-container");
+    const noFeaturedMessage = document.getElementById("no-featured-message");
+    const noPopularMessage = document.getElementById("no-popular-message");
+    const categoryChipsContainer = document.getElementById("category-chips-container");
+    const searchInput = document.getElementById("search-input");
+    const searchButton = document.getElementById("search-button");
+
+    // --- FUNCIÓN PARA CREAR UNA TARJETA DE MODELO ---
+    function createModelCard(model) {
+      // Clases para la tarjeta (grid) y tarjeta (scroll horizontal)
+      const commonClasses = "flex h-full flex-1 flex-col gap-4 rounded-xl bg-surface-dark border border-border-dark transform transition-transform hover:-translate-y-1 hover:border-primary/50";
+      const cardClasses = model.featured ? `${commonClasses} min-w-64` : commonClasses;
+
+      return `
+        <div class="${cardClasses}">
+          <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-xl" data-alt="${model.alt}" style='background-image: url("${model.imageUrl}");'></div>
+          <div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+            <div>
+              <p class="text-white text-base font-medium leading-normal">${model.title}</p>
+              <p class="text-text-dim text-sm font-normal leading-normal">By ${model.author}</p>
+            </div>
+            <a href="${model.downloadLink}" target="_blank" rel="noopener noreferrer" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-border-dark text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary hover:text-background-dark transition-colors">
+              <span class="truncate">Download</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- FUNCIÓN PARA RENDERIZAR LOS MODELOS ---
+    function renderModels() {
+      // 1. Filtrar modelos
+      const filteredModels = allModels.filter(model => {
+        const categoryMatch = activeCategory === "All" || model.category === activeCategory;
+        const searchMatch = searchTerm === "" ||
+          model.title.toLowerCase().includes(searchTerm) ||
+          model.author.toLowerCase().includes(searchTerm);
+        return categoryMatch && searchMatch;
+      });
+
+      // 2. Separar en destacados y populares
+      const featuredModels = filteredModels.filter(m => m.featured);
+      const popularModels = filteredModels.filter(m => m.popular);
+
+      // 3. Limpiar contenedores
+      featuredContainer.innerHTML = "";
+      popularContainer.innerHTML = "";
+
+      // 4. Renderizar modelos destacados
+      if (featuredModels.length > 0) {
+        featuredModels.forEach(model => {
+          featuredContainer.innerHTML += createModelCard(model);
+        });
+        noFeaturedMessage.classList.add("hidden");
+      } else {
+        noFeaturedMessage.classList.remove("hidden");
+      }
+
+      // 5. Renderizar modelos populares
+      if (popularModels.length > 0) {
+        popularModels.forEach(model => {
+          popularContainer.innerHTML += createModelCard(model);
+        });
+        noPopularMessage.classList.add("hidden");
+      } else {
+        noPopularMessage.classList.remove("hidden");
+      }
+    }
+
+    // --- MANEJO DE EVENTOS DE FILTRADO (CHIPS) ---
+    categoryChipsContainer.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+
+      activeCategory = chip.dataset.category;
+
+      // Actualizar estilos de chips
+      document.querySelectorAll("#category-chips-container .chip").forEach(c => {
+        c.classList.remove("bg-primary");
+        c.classList.add("bg-surface-dark", "border", "border-border-dark");
+        c.querySelector("p").classList.remove("text-background-dark", "font-bold");
+        c.querySelector("p").classList.add("text-text-light", "font-medium");
+      });
+
+      chip.classList.add("bg-primary");
+      chip.classList.remove("bg-surface-dark", "border", "border-border-dark");
+      chip.querySelector("p").classList.add("text-background-dark", "font-bold");
+      chip.querySelector("p").classList.remove("text-text-light", "font-medium");
+
+      renderModels();
+    });
+
+    // --- MANEJO DE EVENTOS DE BÚSQUEDA ---
+    function handleSearch() {
+      searchTerm = searchInput.value.toLowerCase();
+      renderModels();
+    }
+
+    searchButton.addEventListener("click", handleSearch);
+    searchInput.addEventListener("keyup", (e) => {
+      if (e.key === "Enter") {
+        handleSearch();
+      }
+    });
+
+    // --- MANEJO DE MODALES ---
+    const signupModal = document.getElementById("signup-modal");
+    const loginModal = document.getElementById("login-modal");
+    const modalCloseButtons = document.querySelectorAll(".modal-close-button");
+
+    function openModal(modal) {
+      modal.classList.remove("hidden");
+    }
+
+    function closeModal(modal) {
+      modal.classList.add("hidden");
+    }
+
+    // Botones del header
+    document.getElementById("signup-button").addEventListener("click", () => openModal(signupModal));
+    document.getElementById("login-button").addEventListener("click", () => openModal(loginModal));
+    
+    // Botones del menu movil
+    document.getElementById("mobile-signup-button").addEventListener("click", () => openModal(signupModal));
+    document.getElementById("mobile-login-button").addEventListener("click", () => openModal(loginModal));
+
+    // Botones de cerrar
+    modalCloseButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        closeModal(signupModal);
+        closeModal(loginModal);
+      });
+    });
+
+    // Cerrar al hacer clic fuera del modal
+    window.addEventListener("click", (e) => {
+      if (e.target.classList.contains("modal")) {
+        closeModal(signupModal);
+        closeModal(loginModal);
+      }
+    });
+
+    // --- MANEJO DE MENÚ MÓVIL ---
+    const mobileMenuButton = document.getElementById("mobile-menu-button");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    mobileMenuButton.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+      // Cambiar ícono
+      const icon = mobileMenuButton.querySelector("span");
+      icon.textContent = mobileMenu.classList.contains("hidden") ? "menu" : "close";
+    });
+
+
+    // --- INICIALIZACIÓN ---
+    // Renderizar todos los modelos al cargar la página
+    document.addEventListener("DOMContentLoaded", renderModels);
+
+  </script>
+</body>
+</html>
